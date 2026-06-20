@@ -1,0 +1,960 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nookra | Smart Storage. Neat Living.</title>
+  <meta name="description" content="Thoughtfully designed storage and organization solutions for modern homes. Create calm, order, and clarity in your living room, kitchen, bathroom, and bedroom.">
+  <!-- Preconnect Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Announcement Bar -->
+  <div class="announcement-bar">
+    <span>Free Shipping on orders above ₹999 | Use Code <strong class="promo-highlight">NEATLIVING</strong> for 10% Off</span>
+  </div>
+
+  <!-- Header -->
+  <header class="main-header">
+    <div class="header-container">
+      <!-- Logo -->
+      <a href="#" class="logo-link" data-tab="home">
+        <svg class="nookra-logo-svg" viewBox="0 0 240 70" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M15 54 L44 14 L58 48 C60 52 64 54 68 54 L68 14" stroke="#C2005A" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="80" y="54" fill="#C2005A" font-family="'Outfit', sans-serif" font-weight="700" font-size="46" letter-spacing="-1px">ookra</text>
+        </svg>
+      </a>
+
+      <!-- Navigation Desktop -->
+      <nav class="desktop-nav">
+        <ul>
+          <li><a href="#home" class="nav-item active" data-tab="home">Home</a></li>
+          <li><a href="#shop" class="nav-item" data-tab="shop">Shop</a></li>
+          <li><a href="#collections" class="nav-item" data-tab="collections">Collections</a></li>
+          <li><a href="#about" class="nav-item" data-tab="about">About Us</a></li>
+          <li><a href="#inspiration" class="nav-item" data-tab="inspiration">Inspiration</a></li>
+          <li><a href="#contact" class="nav-item" data-tab="contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <!-- Header Utilities (Search, Profile, Cart) -->
+      <div class="header-utilities">
+        <!-- Search Trigger -->
+        <button id="search-trigger" class="utility-btn" aria-label="Search">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </button>
+
+        <!-- Account / Profile Trigger -->
+        <button id="profile-trigger" class="utility-btn" aria-label="Account">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>
+        </button>
+
+        <!-- Cart Trigger -->
+        <button id="cart-trigger" class="utility-btn cart-btn" aria-label="Shopping Cart">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <path d="M16 10a4 4 0 0 1-8 0"></path>
+          </svg>
+          <span class="cart-count">0</span>
+        </button>
+
+        <!-- Hamburger Menu (Mobile) -->
+        <button id="mobile-menu-trigger" class="utility-btn mobile-menu-btn" aria-label="Toggle Menu">
+          <span class="menu-bar"></span>
+          <span class="menu-bar"></span>
+          <span class="menu-bar"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer Menu -->
+  <div id="mobile-drawer" class="mobile-drawer-overlay">
+    <div class="mobile-drawer-content">
+      <div class="drawer-header">
+        <svg class="nookra-logo-svg" viewBox="0 0 240 70" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M15 54 L44 14 L58 48 C60 52 64 54 68 54 L68 14" stroke="#C2005A" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="80" y="54" fill="#C2005A" font-family="'Outfit', sans-serif" font-weight="700" font-size="46" letter-spacing="-1px">ookra</text>
+        </svg>
+        <button id="close-mobile-drawer" class="close-btn">&times;</button>
+      </div>
+      <nav class="mobile-nav">
+        <ul>
+          <li><a href="#home" class="mobile-nav-item active" data-tab="home">Home</a></li>
+          <li><a href="#shop" class="mobile-nav-item" data-tab="shop">Shop</a></li>
+          <li><a href="#collections" class="mobile-nav-item" data-tab="collections">Collections</a></li>
+          <li><a href="#about" class="mobile-nav-item" data-tab="about">About Us</a></li>
+          <li><a href="#inspiration" class="mobile-nav-item" data-tab="inspiration">Inspiration</a></li>
+          <li><a href="#contact" class="mobile-nav-item" data-tab="contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+
+  <!-- Search Overlay -->
+  <div id="search-overlay" class="search-overlay">
+    <div class="search-container">
+      <form id="search-form" class="search-form">
+        <input type="text" id="search-input" placeholder="Search storage organizers, shelves, bins..." autocomplete="off">
+        <button type="submit" class="search-submit-btn">Search</button>
+      </form>
+      <button id="close-search" class="close-search-btn">&times;</button>
+      <div class="popular-searches">
+        <span>Popular:</span>
+        <a href="#shop" class="search-tag" data-search="Fabric Box">Fabric Box</a>
+        <a href="#shop" class="search-tag" data-search="Acrylic">Acrylic</a>
+        <a href="#shop" class="search-tag" data-search="Drawer Organizer">Drawer</a>
+        <a href="#shop" class="search-tag" data-search="3-Tier Cart">Cart</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main View Router -->
+  <main id="main-content">
+
+    <!-- HOME VIEW -->
+    <section id="view-home" class="page-view active">
+      
+      <!-- Hero Slideshow Section -->
+      <section class="hero-carousel">
+        <div class="carousel-track">
+          <!-- Slide 1 -->
+          <div class="carousel-slide active" style="background-image: linear-gradient(rgba(0,0,0,0.1), rgba(0,0,0,0.15)), url('assets/hero_organized.png');">
+            <div class="hero-content">
+              <span class="hero-subtitle animate-up">LIVE BETTER, EVERY DAY</span>
+              <h1 class="hero-title animate-up">Smart Storage.<br><span class="highlight-text">Neat Living.</span></h1>
+              <p class="hero-desc animate-up">Thoughtfully designed storage solutions that bring order, comfort, and clarity to your everyday life.</p>
+              <div class="hero-actions animate-up">
+                <button class="btn btn-primary shop-cta-btn" data-tab="shop">Shop Now &rarr;</button>
+                <div class="trust-badge">
+                  <div class="trust-avatars">
+                    <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=80&fit=crop&q=60" alt="Avatar 1">
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80&fit=crop&q=60" alt="Avatar 2">
+                    <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=80&fit=crop&q=60" alt="Avatar 3">
+                  </div>
+                  <span>Trusted by 10,000+ happy homes</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- Slide 2 -->
+          <div class="carousel-slide" style="background-image: linear-gradient(rgba(0,0,0,0.15), rgba(0,0,0,0.2)), url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1600');">
+            <div class="hero-content">
+              <span class="hero-subtitle">ELEGANT KITCHEN SYSTEMS</span>
+              <h1 class="hero-title">A Place for<br><span class="highlight-text">Everything.</span></h1>
+              <p class="hero-desc">Elevate your culinary space with functional organizers that blend beauty and utility seamlessly.</p>
+              <div class="hero-actions">
+                <button class="btn btn-primary shop-cta-btn" data-tab="shop">Explore Collection &rarr;</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Slideshow Controls -->
+        <div class="carousel-nav">
+          <button class="carousel-dot active" aria-label="Slide 1"></button>
+          <button class="carousel-dot" aria-label="Slide 2"></button>
+        </div>
+
+        <!-- Float Ribbon Info (Bottom overlay on Hero) -->
+        <div class="hero-floating-ribbon">
+          <div class="ribbon-card">
+            <div class="ribbon-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+              </svg>
+            </div>
+            <div class="ribbon-info">
+              <h4>Thoughtful Design</h4>
+              <p>Made for modern homes</p>
+            </div>
+          </div>
+          <div class="ribbon-card">
+            <div class="ribbon-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5 12 2"></polygon>
+                <line x1="12" y1="22" x2="12" y2="15.5"></line>
+                <polyline points="22 8.5 12 15.5 2 8.5"></polyline>
+                <polyline points="2 15.5 12 8.5 22 15.5"></polyline>
+                <line x1="12" y1="2" x2="12" y2="8.5"></line>
+              </svg>
+            </div>
+            <div class="ribbon-info">
+              <h4>Premium Quality</h4>
+              <p>Built to last a lifetime</p>
+            </div>
+          </div>
+          <div class="ribbon-card">
+            <div class="ribbon-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="3" width="7" height="9"></rect>
+                <rect x="14" y="3" width="7" height="5"></rect>
+                <rect x="14" y="12" width="7" height="9"></rect>
+                <rect x="3" y="16" width="7" height="5"></rect>
+              </svg>
+            </div>
+            <div class="ribbon-info">
+              <h4>Smart & Functional</h4>
+              <p>Every detail matters</p>
+            </div>
+          </div>
+          <div class="ribbon-card">
+            <div class="ribbon-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                <polyline points="14 2 14 8 20 8"></polyline>
+                <line x1="16" y1="13" x2="8" y2="13"></line>
+                <line x1="16" y1="17" x2="8" y2="17"></line>
+                <polyline points="10 9 9 9 8 9"></polyline>
+              </svg>
+            </div>
+            <div class="ribbon-info">
+              <h4>Easy to Organize</h4>
+              <p>Create calm instantly</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Main Home Layout Columns (Designed specifically like the side-by-side structures in reference layout) -->
+      <section class="section-home-grid container">
+        
+        <!-- Left Side Column -->
+        <div class="home-column-left">
+          
+          <!-- Category Filter Section (Designed for Every Corner) -->
+          <div class="categories-section">
+            <div class="section-heading-wrapper">
+              <span class="section-tag">Designed for</span>
+              <h2 class="section-title">Every Corner of Your <span class="highlight-word">Home.</span></h2>
+            </div>
+            <div class="category-icon-list">
+              <button class="category-pill active" data-filter="all">
+                <div class="pill-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="3" width="7" height="7"></rect>
+                    <rect x="14" y="3" width="7" height="7"></rect>
+                    <rect x="14" y="14" width="7" height="7"></rect>
+                    <rect x="3" y="14" width="7" height="7"></rect>
+                  </svg>
+                </div>
+                <span>All Products</span>
+              </button>
+              <button class="category-pill" data-filter="kitchen">
+                <div class="pill-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M6 18h12v-6H6v6z"></path>
+                    <path d="M12 2v10"></path>
+                    <path d="M17 5H7a4 4 0 0 0-4 4v9h18v-9a4 4 0 0 0-4-4z"></path>
+                  </svg>
+                </div>
+                <span>Kitchen</span>
+              </button>
+              <button class="category-pill" data-filter="wardrobe">
+                <div class="pill-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M20.38 3.46L16 2.14a2 2 0 0 0-1.2 0l-4.38 1.32a2 2 0 0 0-1.42 1.9V21h12.8a2 2 0 0 0 2-2V5.36a2 2 0 0 0-1.42-1.9z"></path>
+                    <path d="M3.62 3.46L8 2.14a2 2 0 0 1 1.2 0l4.38 1.32A2 2 0 0 1 15 5.36V21H2.2a2 2 0 0 1-2-2V5.36A2 2 0 0 1 1.62 3.46z"></path>
+                    <circle cx="12" cy="11" r="1"></circle>
+                  </svg>
+                </div>
+                <span>Wardrobe</span>
+              </button>
+              <button class="category-pill" data-filter="bathroom">
+                <div class="pill-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M9 20a1 1 0 1 0 0 2h6a1 1 0 1 0 0-2"></path>
+                    <path d="M12 6a4 4 0 0 0-4 4v10h8V10a4 4 0 0 0-4-4z"></path>
+                    <circle cx="12" cy="3" r="1"></circle>
+                  </svg>
+                </div>
+                <span>Bathroom</span>
+              </button>
+              <button class="category-pill" data-filter="livingroom">
+                <div class="pill-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M19 10V5a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v5"></path>
+                    <path d="M3 10h18a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2z"></path>
+                    <path d="M6 19v2"></path>
+                    <path d="M18 19v2"></path>
+                  </svg>
+                </div>
+                <span>Living Room</span>
+              </button>
+              <button class="category-pill" data-filter="study">
+                <div class="pill-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                    <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                  </svg>
+                </div>
+                <span>Study</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Triple Promo Banner Cards -->
+          <div class="promo-grid">
+            <!-- Card 1 -->
+            <div class="promo-card" style="background-image: linear-gradient(rgba(0,0,0,0.35), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1588854337236-6889d631faa8?w=800');">
+              <div class="promo-card-content">
+                <h3>Space Saving<br>Solutions</h3>
+                <p>Make the most of every inch.</p>
+                <a href="#shop" class="promo-link" data-tab="shop">Shop Now &rarr;</a>
+              </div>
+            </div>
+            <!-- Card 2 -->
+            <div class="promo-card" style="background-image: linear-gradient(rgba(0,0,0,0.35), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1595428774223-ef52624120d2?w=800');">
+              <div class="promo-card-content">
+                <h3>Minimal Design.<br>Maximum Impact.</h3>
+                <p>Storage that looks beautiful.</p>
+                <a href="#shop" class="promo-link" data-tab="shop">Shop Now &rarr;</a>
+              </div>
+            </div>
+            <!-- Card 3 -->
+            <div class="promo-card" style="background-image: linear-gradient(rgba(0,0,0,0.35), rgba(0,0,0,0.5)), url('assets/storage_cart.png');">
+              <div class="promo-card-content">
+                <h3>Organize.<br>Simplify. Thrive.</h3>
+                <p>Small changes, big difference.</p>
+                <a href="#shop" class="promo-link" data-tab="shop">Shop Now &rarr;</a>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Right Side Column -->
+        <div class="home-column-right">
+
+          <!-- Our Bestsellers Title & Link -->
+          <div class="bestsellers-header">
+            <h2 class="column-title">Our Bestsellers</h2>
+            <a href="#shop" class="view-all-link" data-tab="shop">View all products &rarr;</a>
+          </div>
+
+          <!-- Bestsellers Grid -->
+          <div id="bestsellers-grid" class="bestsellers-grid">
+            <!-- Dynamic products will be rendered by JS -->
+          </div>
+
+          <!-- Clutter to Calm Slide Comparison Component -->
+          <div class="clutter-comparison-box">
+            <div class="comparison-header">
+              <h2 class="column-title">From Clutter<br>to <span class="highlight-word">Calm.</span></h2>
+              <p>We help you transform every corner of your home.</p>
+              <a href="#about" class="learn-more-link" data-tab="about">Learn More &rarr;</a>
+            </div>
+            <!-- Drag Before/After Container -->
+            <div class="before-after-slider" id="clutter-slider">
+              <!-- After (Organized) - Background -->
+              <div class="image-after">
+                <img src="assets/hero_organized.png" alt="Clean Organized Space">
+                <span class="badge-label after-badge">After</span>
+              </div>
+              <!-- Before (Cluttered) - Clipped Overlay -->
+              <div class="image-before" id="before-img-wrap">
+                <img src="assets/clutter_before.png" alt="Messy Cluttered Space">
+                <span class="badge-label before-badge">Before</span>
+              </div>
+              <!-- Handle -->
+              <div class="slider-handle" id="slider-handle">
+                <div class="handle-button">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                    <line x1="18" y1="5" x2="12" y2="12"></line>
+                    <line x1="12" y1="12" x2="18" y2="19"></line>
+                    <line x1="6" y1="5" x2="12" y2="12"></line>
+                    <line x1="12" y1="12" x2="6" y2="19"></line>
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </section>
+
+      <!-- Eco-Packaging Showcase (Thoughtful Inside, Beautiful Outside) -->
+      <section class="packaging-showcase">
+        <div class="container packaging-container">
+          <div class="packaging-info">
+            <h2 class="showcase-title">Thoughtful Inside.<br><span class="highlight-word">Beautiful Outside.</span></h2>
+            <p class="showcase-desc">Our packaging is designed to protect, impress, and care for the planet. Minimal styling using post-consumer recycled cardboard and soy-based inks.</p>
+            <div class="packaging-badges">
+              <div class="badge-item">
+                <div class="badge-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="17 1 21 5 17 9"></polyline>
+                    <path d="M3 11V9a4 4 0 0 1 4-4h14"></path>
+                    <polyline points="7 23 3 19 7 15"></polyline>
+                    <path d="M21 13v2a4 4 0 0 1-4 4H3"></path>
+                  </svg>
+                </div>
+                <span>100% Recyclable Packaging</span>
+              </div>
+              <div class="badge-item">
+                <div class="badge-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
+                    <path d="M2 17l10 5 10-5"></path>
+                    <path d="M2 12l10 5 10-5"></path>
+                  </svg>
+                </div>
+                <span>Plastic Free Materials</span>
+              </div>
+              <div class="badge-item">
+                <div class="badge-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                  </svg>
+                </div>
+                <span>Crafted with Care</span>
+              </div>
+            </div>
+          </div>
+          <div class="packaging-image-wrapper">
+            <!-- Box Mockups -->
+            <div class="box-mockup-container">
+              <div class="box-element box-large animate-float">
+                <div class="box-face box-top"></div>
+                <div class="box-face box-front">
+                  <span class="box-logo">Nookra</span>
+                  <span class="box-tag">Smart Storage. Neat Living.</span>
+                </div>
+              </div>
+              <div class="box-element box-medium animate-float-delay">
+                <div class="box-face box-top"></div>
+                <div class="box-face box-front">
+                  <span class="box-logo">Nookra</span>
+                </div>
+              </div>
+              <div class="box-element box-small animate-float">
+                <div class="box-face box-top"></div>
+                <div class="box-face box-front">
+                  <span class="box-logo">Nookra</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Trust Badges Bar -->
+      <section class="trust-bar">
+        <div class="container trust-bar-grid">
+          <div class="trust-item">
+            <svg class="trust-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="1" y="3" width="15" height="13"></rect>
+              <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon>
+              <circle cx="5.5" cy="18.5" r="2.5"></circle>
+              <circle cx="18.5" cy="18.5" r="2.5"></circle>
+            </svg>
+            <div class="trust-info">
+              <h5>Free Shipping</h5>
+              <p>On all orders above ₹999</p>
+            </div>
+          </div>
+          <div class="trust-item">
+            <svg class="trust-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="23 4 23 10 17 10"></polyline>
+              <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+            </svg>
+            <div class="trust-info">
+              <h5>Easy Returns</h5>
+              <p>Hassle-free 14-day returns</p>
+            </div>
+          </div>
+          <div class="trust-item">
+            <svg class="trust-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+            </svg>
+            <div class="trust-info">
+              <h5>Secure Payments</h5>
+              <p>100% secure encrypted checkout</p>
+            </div>
+          </div>
+          <div class="trust-item">
+            <svg class="trust-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+            </svg>
+            <div class="trust-info">
+              <h5>Customer Support</h5>
+              <p>We're here to help anytime</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Newsletter Section -->
+      <section class="newsletter-section" style="background-image: linear-gradient(rgba(255,245,247,0.92), rgba(255,245,247,0.92)), url('https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=800');">
+        <div class="container newsletter-container">
+          <div class="newsletter-text">
+            <h2>Let's keep your space<br>(and inbox) beautiful.</h2>
+            <p>Get helpful organization tips, new arrivals announcement, and exclusive members-only offers.</p>
+          </div>
+          <div class="newsletter-form-container">
+            <form id="newsletter-form" class="newsletter-form">
+              <input type="email" id="newsletter-email" placeholder="Enter your email" required autocomplete="off">
+              <button type="submit" class="btn btn-primary">Subscribe</button>
+            </form>
+            <div id="newsletter-success" class="newsletter-success">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+              <span>Thank you! Check your inbox for organization tips soon.</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </section>
+
+    <!-- SHOP VIEW -->
+    <section id="view-shop" class="page-view">
+      <div class="container shop-page-container">
+        <!-- Sidebar Filters -->
+        <aside class="shop-sidebar">
+          <div class="filter-group">
+            <h3>Categories</h3>
+            <ul class="filter-options">
+              <li>
+                <label class="checkbox-container">
+                  <input type="checkbox" class="category-filter-checkbox" value="all" checked>
+                  <span class="checkmark"></span> All Categories
+                </label>
+              </li>
+              <li>
+                <label class="checkbox-container">
+                  <input type="checkbox" class="category-filter-checkbox" value="kitchen">
+                  <span class="checkmark"></span> Kitchen
+                </label>
+              </li>
+              <li>
+                <label class="checkbox-container">
+                  <input type="checkbox" class="category-filter-checkbox" value="wardrobe">
+                  <span class="checkmark"></span> Wardrobe
+                </label>
+              </li>
+              <li>
+                <label class="checkbox-container">
+                  <input type="checkbox" class="category-filter-checkbox" value="bathroom">
+                  <span class="checkmark"></span> Bathroom
+                </label>
+              </li>
+              <li>
+                <label class="checkbox-container">
+                  <input type="checkbox" class="category-filter-checkbox" value="livingroom">
+                  <span class="checkmark"></span> Living Room
+                </label>
+              </li>
+              <li>
+                <label class="checkbox-container">
+                  <input type="checkbox" class="category-filter-checkbox" value="study">
+                  <span class="checkmark"></span> Study
+                </label>
+              </li>
+            </ul>
+          </div>
+
+          <div class="filter-group">
+            <h3>Sort By</h3>
+            <select id="sort-select" class="sort-dropdown">
+              <option value="default">Featured</option>
+              <option value="price-low">Price: Low to High</option>
+              <option value="price-high">Price: High to Low</option>
+              <option value="rating">Top Rated</option>
+            </select>
+          </div>
+
+          <div class="filter-group">
+            <h3>Price Range</h3>
+            <div class="price-slider-container">
+              <input type="range" id="price-range-slider" min="300" max="2000" value="2000" class="price-slider">
+              <div class="price-range-labels">
+                <span>Min: ₹300</span>
+                <span id="max-price-label">Max: ₹2000</span>
+              </div>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Product Grid Main -->
+        <div class="shop-main-content">
+          <div class="shop-results-header">
+            <span id="results-count">Showing all products</span>
+            <div class="active-filters-badges" id="active-filters-container">
+              <!-- Dynamically populated tags of active filters -->
+            </div>
+          </div>
+          <div id="shop-products-grid" class="shop-products-grid">
+            <!-- Populated via Javascript -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- COLLECTIONS VIEW -->
+    <section id="view-collections" class="page-view">
+      <div class="container padding-section">
+        <div class="page-header text-center">
+          <span class="section-tag">Curated Rooms</span>
+          <h2 class="page-title">Explore Collections</h2>
+          <p>Find organizing sets styled perfectly for each room context.</p>
+        </div>
+
+        <div class="collections-masonry">
+          <div class="collection-block" style="background-image: linear-gradient(rgba(0,0,0,0.25), rgba(0,0,0,0.45)), url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800');" data-category="kitchen">
+            <div class="collection-info">
+              <h3>The Culinary Edit</h3>
+              <p>Pantry jars, spice carousels, and clear fridge boxes designed for effortless cooking.</p>
+              <span class="btn-text">Explore &rarr;</span>
+            </div>
+          </div>
+          <div class="collection-block" style="background-image: linear-gradient(rgba(0,0,0,0.25), rgba(0,0,0,0.45)), url('https://images.unsplash.com/photo-1595428774223-ef52624120d2?w=800');" data-category="wardrobe">
+            <div class="collection-info">
+              <h3>The Closet System</h3>
+              <p>Fabric boxes, divider systems, and space-saving hangers for beautiful closets.</p>
+              <span class="btn-text">Explore &rarr;</span>
+            </div>
+          </div>
+          <div class="collection-block" style="background-image: linear-gradient(rgba(0,0,0,0.25), rgba(0,0,0,0.45)), url('https://images.unsplash.com/photo-1584622650111-993a426fbf0a?w=800');" data-category="bathroom">
+            <div class="collection-info">
+              <h3>Sanctuary Organization</h3>
+              <p>Clear acrylic boxes, countertop cosmetics grids, and custom trays to bring calm to the vanity.</p>
+              <span class="btn-text">Explore &rarr;</span>
+            </div>
+          </div>
+          <div class="collection-block" style="background-image: linear-gradient(rgba(0,0,0,0.25), rgba(0,0,0,0.45)), url('assets/hero_organized.png');" data-category="livingroom">
+            <div class="collection-info">
+              <h3>The Cozy Living Room</h3>
+              <p>Decorative storage cubes and multi-functional trays to hide clutter in public spaces.</p>
+              <span class="btn-text">Explore &rarr;</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT US VIEW -->
+    <section id="view-about" class="page-view">
+      <div class="container padding-section">
+        <div class="about-grid">
+          <div class="about-text-content">
+            <span class="section-tag">Our Story</span>
+            <h2 class="page-title">Creating Space for<br><span class="highlight-word">Neat Living.</span></h2>
+            <p>At Nookra, we believe your physical environment directly impacts your mental peace. A cluttered desk, a messy closet, or a disheveled pantry can create invisible everyday stress. Our mission is to transform homes into sanctuaries of calm, one storage box at a time.</p>
+            <p>Founded in 2025, Nookra merges Japanese organizational wisdom (minimalism and appreciation for detail) with Scandinavian design principles (warm wood, high functionality, and soft organic color palettes). This hybrid "Japandi" style is what gives our products their timeless elegance.</p>
+            
+            <div class="about-features">
+              <div class="about-feature-item">
+                <h5>Sustainability First</h5>
+                <p>All wood is FSC certified and our primary cardboard packaging is 100% recyclable, biodegradable and printed with soy-based inks.</p>
+              </div>
+              <div class="about-feature-item">
+                <h5>Built to Last</h5>
+                <p>We reject throwaway culture. Nookra organizers use premium high-gauge clear PET and heavy-duty canvas fabrics that resist wear.</p>
+              </div>
+            </div>
+          </div>
+          <div class="about-visuals">
+            <img src="assets/hero_organized.png" alt="Nookra Room Layout" class="about-img animate-float">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INSPIRATION VIEW -->
+    <section id="view-inspiration" class="page-view">
+      <div class="container padding-section">
+        <div class="page-header text-center">
+          <span class="section-tag">Lookbook & Ideas</span>
+          <h2 class="page-title">Transform Your Home</h2>
+          <p>Read expert advice and find visual inspiration to design your cozy corners.</p>
+        </div>
+
+        <div class="inspiration-blog-grid">
+          <!-- Article 1 -->
+          <article class="blog-card">
+            <div class="blog-image-wrapper">
+              <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=600" alt="Kitchen setup">
+            </div>
+            <div class="blog-content">
+              <span class="blog-meta">KITCHEN • 5 MIN READ</span>
+              <h3>The 5 Rules of an Organized Pantry</h3>
+              <p>Learn how decanting, grouping, and labeling can save you time and reduce grocery waste every single week.</p>
+              <a href="#" class="read-article-link">Read Guide &rarr;</a>
+            </div>
+          </article>
+          <!-- Article 2 -->
+          <article class="blog-card">
+            <div class="blog-image-wrapper">
+              <img src="assets/hero_organized.png" alt="Shelves setup">
+            </div>
+            <div class="blog-content">
+              <span class="blog-meta">LIVING ROOM • 4 MIN READ</span>
+              <h3>Styling Open Shelving: Storage vs Beauty</h3>
+              <p>How to display books, plants, and art while using decorative fabric boxes to hide TV remotes and cables.</p>
+              <a href="#" class="read-article-link">Read Guide &rarr;</a>
+            </div>
+          </article>
+          <!-- Article 3 -->
+          <article class="blog-card">
+            <div class="blog-image-wrapper">
+              <img src="https://images.unsplash.com/photo-1595428774223-ef52624120d2?w=600" alt="Wardrobe setup">
+            </div>
+            <div class="blog-content">
+              <span class="blog-meta">WARDROBE • 7 MIN READ</span>
+              <h3>The Minimalist Closet Audit System</h3>
+              <p>A step-by-step workbook on decluttering your seasonal wardrobe, donating, and arranging what stays using dividers.</p>
+              <a href="#" class="read-article-link">Read Guide &rarr;</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT VIEW -->
+    <section id="view-contact" class="page-view">
+      <div class="container padding-section contact-page">
+        <div class="contact-grid">
+          <!-- Info Column -->
+          <div class="contact-info-col">
+            <span class="section-tag">Get in Touch</span>
+            <h2 class="page-title">We'd love to hear<br>from you.</h2>
+            <p>Need help selecting sizes for your shelving units? Or have questions about bulk corporate gifts? Drop us a line.</p>
+            
+            <div class="contact-methods">
+              <div class="method-item">
+                <h6>EMAIL US</h6>
+                <p>hello@nookra.com</p>
+              </div>
+              <div class="method-item">
+                <h6>CALL US</h6>
+                <p>+91 98765 43210 (Mon-Sat, 9AM-6PM)</p>
+              </div>
+              <div class="method-item">
+                <h6>OUR WAREHOUSE</h6>
+                <p>Sector 63, Noida, Uttar Pradesh, 201301</p>
+              </div>
+            </div>
+          </div>
+          <!-- Form Column -->
+          <div class="contact-form-col">
+            <form id="contact-form" class="contact-form">
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="contact-name">Full Name</label>
+                  <input type="text" id="contact-name" placeholder="John Doe" required autocomplete="name">
+                </div>
+                <div class="form-group">
+                  <label for="contact-email">Email Address</label>
+                  <input type="email" id="contact-email" placeholder="john@example.com" required autocomplete="email">
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="contact-subject">Subject</label>
+                <input type="text" id="contact-subject" placeholder="Question about drawer dividers" required>
+              </div>
+              <div class="form-group">
+                <label for="contact-message">Message</label>
+                <textarea id="contact-message" rows="5" placeholder="How can we help you create a neat living space?" required></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary btn-block">Send Message &rarr;</button>
+            </form>
+            <!-- Submission success message -->
+            <div id="contact-success" class="contact-success-msg">
+              <div class="success-icon-wrap">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+              </div>
+              <h3>Message Sent!</h3>
+              <p>Thank you for reaching out. A home organization consultant will contact you within 24 hours.</p>
+              <button id="reset-contact-btn" class="btn btn-secondary">Send another message</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="main-footer">
+    <div class="container footer-grid">
+      <!-- About Column -->
+      <div class="footer-col footer-col-about">
+        <svg class="nookra-logo-svg" viewBox="0 0 240 70" fill="none" xmlns="http://www.w3.org/2000/svg" style="margin-bottom: 12px;">
+          <path d="M15 54 L44 14 L58 48 C60 52 64 54 68 54 L68 14" stroke="#C2005A" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="80" y="54" fill="#C2005A" font-family="'Outfit', sans-serif" font-weight="700" font-size="46" letter-spacing="-1px">ookra</text>
+        </svg>
+        <p class="footer-tagline">Smart Storage. Neat Living.</p>
+        <p class="footer-desc">Curating products that design calmness and organizational neatness for modern lifestyle spaces.</p>
+        <p class="copyright-text">&copy; 2026 Nookra. All rights reserved.</p>
+      </div>
+      <!-- Shop Column -->
+      <div class="footer-col">
+        <h6>Shop</h6>
+        <ul>
+          <li><a href="#shop" class="footer-link" data-tab="shop" data-filter="all">All Products</a></li>
+          <li><a href="#shop" class="footer-link" data-tab="shop" data-filter="kitchen">Kitchen</a></li>
+          <li><a href="#shop" class="footer-link" data-tab="shop" data-filter="wardrobe">Wardrobe</a></li>
+          <li><a href="#shop" class="footer-link" data-tab="shop" data-filter="bathroom">Bathroom</a></li>
+          <li><a href="#shop" class="footer-link" data-tab="shop" data-filter="livingroom">Living Room</a></li>
+        </ul>
+      </div>
+      <!-- Company Column -->
+      <div class="footer-col">
+        <h6>Company</h6>
+        <ul>
+          <li><a href="#about" class="footer-link" data-tab="about">Our Story</a></li>
+          <li><a href="#about" class="footer-link" data-tab="about">Sustainability</a></li>
+          <li><a href="#inspiration" class="footer-link" data-tab="inspiration">Organizing Blog</a></li>
+          <li><a href="#contact" class="footer-link" data-tab="contact">Careers</a></li>
+        </ul>
+      </div>
+      <!-- Help Column -->
+      <div class="footer-col">
+        <h6>Help</h6>
+        <ul>
+          <li><a href="#contact" class="footer-link" data-tab="contact">Contact Us</a></li>
+          <li><a href="#contact" class="footer-link" data-tab="contact">Shipping & Delivery</a></li>
+          <li><a href="#contact" class="footer-link" data-tab="contact">Returns & Refunds</a></li>
+          <li><a href="#contact" class="footer-link" data-tab="contact">FAQs</a></li>
+        </ul>
+      </div>
+      <!-- Follow Us Column -->
+      <div class="footer-col footer-col-social">
+        <h6>Follow Us</h6>
+        <div class="social-icons">
+          <a href="#" aria-label="Instagram">
+            <svg class="social-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+            </svg>
+          </a>
+          <a href="#" aria-label="Pinterest">
+            <svg class="social-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="18" y1="2" x2="22" y2="6"></line>
+              <path d="M7.5 10.5C7.5 8.57 9.07 7 11 7c2.5 0 4.5 2 4.5 4.5 0 2.5-2 4.5-4.5 4.5h-1v4H8.5V15h-1V10.5z"></path>
+              <path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm1 14.5c0 .28-.22.5-.5.5h-1a.5.5 0 0 1-.5-.5v-4.5a.5.5 0 0 1 .5-.5h1a.5.5 0 0 1 .5.5v4.5z"></path>
+            </svg>
+          </a>
+          <a href="#" aria-label="YouTube">
+            <svg class="social-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25a29 29 0 0 0-.46-5.33z"></path>
+              <polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon>
+            </svg>
+          </a>
+          <a href="#" aria-label="Facebook">
+            <svg class="social-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- SIDE CART DRAWER -->
+  <div id="cart-overlay" class="cart-overlay">
+    <div id="cart-drawer" class="cart-drawer">
+      <div class="cart-header">
+        <h3>Shopping Cart (<span id="cart-drawer-count">0</span>)</h3>
+        <button id="close-cart" class="close-btn">&times;</button>
+      </div>
+
+      <!-- Free Shipping Goal Tracker -->
+      <div class="shipping-meter-container">
+        <p id="shipping-meter-text">Spend ₹999 more for FREE shipping!</p>
+        <div class="meter-bar">
+          <div id="meter-fill" class="meter-fill" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <!-- Cart Line Items -->
+      <div id="cart-items-list" class="cart-items-list">
+        <!-- Renders dynamically in JS -->
+        <div class="cart-empty-state">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <circle cx="10" cy="20.5" r="1"></circle>
+            <circle cx="18" cy="20.5" r="1"></circle>
+            <path d="M2.5 2.5h3l2.7 12.4a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.6l2.1-8.4H5.6"></path>
+          </svg>
+          <p>Your cart is empty.</p>
+          <button class="btn btn-secondary start-shopping-btn" data-tab="shop">Start Shopping</button>
+        </div>
+      </div>
+
+      <!-- Cart Summary / Bottom Bar -->
+      <div class="cart-summary-footer">
+        <div class="summary-line">
+          <span>Subtotal</span>
+          <span id="cart-subtotal">₹0</span>
+        </div>
+        <div class="summary-line discount-line hidden" id="discount-summary-line">
+          <span>Discount (10% Off)</span>
+          <span id="cart-discount">-₹0</span>
+        </div>
+        <div class="summary-line">
+          <span>Estimated Shipping</span>
+          <span id="cart-shipping">₹0</span>
+        </div>
+        <div class="summary-line total-line">
+          <span>Total</span>
+          <span id="cart-total">₹0</span>
+        </div>
+
+        <!-- Promo Code Form -->
+        <form id="promo-form" class="promo-form">
+          <input type="text" id="promo-input" placeholder="Promo code (NEATLIVING)">
+          <button type="submit" class="btn btn-secondary">Apply</button>
+        </form>
+        <span id="promo-feedback" class="promo-feedback"></span>
+
+        <!-- Checkout Button -->
+        <button id="checkout-btn" class="btn btn-primary btn-block checkout-btn" disabled>Proceed to Checkout</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRODUCT QUICK VIEW MODAL -->
+  <div id="quickview-modal" class="modal-overlay">
+    <div class="modal-container">
+      <button id="close-modal" class="close-modal-btn">&times;</button>
+      <div id="modal-product-content" class="modal-grid">
+        <!-- Rendered dynamically by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- CHECKOUT SUCCESS MODAL -->
+  <div id="checkout-modal" class="modal-overlay">
+    <div class="modal-container success-modal-container">
+      <div class="success-icon-large">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+          <polyline points="20 6 9 17 4 12"></polyline>
+        </svg>
+      </div>
+      <h2>Order Placed Successfully!</h2>
+      <p>Thank you for choosing Nookra. Your order has been placed. We've sent a confirmation email with order details and a tracking number.</p>
+      <p class="order-number-text">Order ID: <strong>NK-938210-26</strong></p>
+      <button id="success-done-btn" class="btn btn-primary">Done</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
